@@ -249,16 +249,19 @@ button { font: inherit; }
 .fv__scroll::after { content: ""; display: block; width: 1px; height: 60px; margin: 12px auto 0; background: linear-gradient(var(--c-ink) 50%, transparent 0) 0 0 / 100% 200%; animation: scrollLine 2.2s var(--ease-in-out) infinite; }
 @keyframes scrollLine { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
 @media (max-width: 900px) {
-	.fv { min-height: 0; padding-bottom: 40px; }
-	.fv__inner { min-height: 0; padding-top: 300px; }
+	/* スマホ：文字（滋賀のなんでもコンサル屋さん）を上、写真・イラストのカードを下に並べる */
+	.fv { display: flex; flex-direction: column; min-height: 0; padding-bottom: 30px; }
+	.fv__inner { order: 1; min-height: 0; padding-top: 24px; }
+	.fv__cards { order: 2; position: relative; inset: auto; z-index: 0; height: 330px; margin-top: 30px; }
+	.fv__parallax { transform: none !important; }
 	.fv__foot { grid-template-columns: 1fr; }
-	.fv-card--1 { right: 4%; top: calc(var(--header-h) + 6px); --w: 150px; }
-	.fv-card--2 { right: 44%; top: calc(var(--header-h) + 40px); --w: 120px; }
-	.fv-card--3 { display: none; }
-	.fv-card--4 { left: 4%; right: auto; top: calc(var(--header-h) + 10px); --w: 110px; }
+	.fv-card--4 { left: 5%; right: auto; top: 18px; --w: 128px; }
+	.fv-card--1 { right: 5%; left: auto; top: 0; --w: 158px; }
+	.fv-card--3 { display: block; right: 26%; left: auto; top: 150px; --w: 120px; }
 	.fv-card--2 { display: none; }
 	.fv__scroll { display: none; }
 }
+@media (min-width: 601px) and (max-width: 900px) { .fv-card--2 { display: grid; right: auto; left: 34%; top: 40px; --w: 180px; } }
 
 /* ---------- 9. 流れる言葉の帯（細く・控えめに） ---------- */
 .ticker { border-block: 1px solid var(--c-ink); overflow: hidden; white-space: nowrap; }
@@ -615,7 +618,7 @@ button { font: inherit; }
 /* FV のイラストのカード */
 .fv-card--illust { --w: clamp(150px, 13vw, 200px); --r: 6deg; --d: 10s; --delay: -4s; right: 2%; top: 60%; padding: 12px 12px 8px; }
 .fv-card--illust .illust { aspect-ratio: 1; display: grid; place-items: center; background: var(--c-accent-soft); padding: 14%; }
-@media (max-width: 900px) { .fv-card--illust { right: 30%; top: calc(var(--header-h) + 60px); --w: 130px; padding: 10px 10px 6px; } }
+@media (max-width: 900px) { .fv-card--illust { left: 4%; right: auto; top: 168px; --w: 128px; padding: 10px 10px 6px; } }
 
 /* 私たちについて・サービス・選ばれる理由・FAQ のイラスト */
 .intro__illust { width: min(100%, 200px); margin-top: 36px; }

@@ -112,7 +112,7 @@
 				words.forEach(function (w, i) { w.classList.toggle('is-on', i < on); });
 			}
 			var y = window.pageYOffset;
-			if (y < vh * 1.2) {
+			if (y < vh * 1.2 && window.innerWidth > 900) { // スマホではカードを文字の下に並べるので、ずらさない
 				layers.forEach(function (l) { l.style.transform = 'translate3d(0,' + (-y * parseFloat(l.dataset.speed || .2)) + 'px,0)'; });
 			}
 			ticking = false;
