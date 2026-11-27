@@ -200,11 +200,10 @@ button { font: inherit; }
 .reveal-stagger.is-in > *:nth-child(5) { transition-delay: .32s; }
 .reveal-stagger.is-in > *:nth-child(n+6) { transition-delay: .4s; }
 /* 写真：幕が上がるように開く */
-.js .reveal-img { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-in-out); }
-.js .reveal-img img { transform: scale(1.15); transition: transform 1.8s var(--ease); }
-.js .reveal-img.is-in { clip-path: inset(0 0 0 0); }
-.js .reveal-img.is-in img { transform: none; }
-.no-js .reveal, .no-js .reveal-stagger > *, .no-js .js-split .char, .no-js .reveal-img { opacity: 1; transform: none; clip-path: none; }
+/* 枠そのものは隠さない（隠すと画面に入ったことを検知できないため）。中の写真に幕をかける */
+.js .reveal-img img { clip-path: inset(100% 0 0 0); transform: scale(1.15); transition: clip-path 1.3s var(--ease-in-out), transform 1.8s var(--ease); }
+.js .reveal-img.is-in img { clip-path: inset(0 0 0 0); transform: none; }
+.no-js .reveal, .no-js .reveal-stagger > *, .no-js .js-split .char, .no-js .reveal-img img { opacity: 1; transform: none; clip-path: none; }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -599,13 +598,12 @@ button { font: inherit; }
 html.is-shot .fv__line > span, html.is-shot .fv__tagline, html.is-shot .fv__foot, html.is-shot .fv-card { opacity: 1 !important; transform: none; }
 html.is-shot .fv-card { transform: rotate(var(--r)); animation: none; }
 html.is-shot .js-split .char { opacity: 1 !important; transform: none !important; }
-html.is-shot .reveal-img { clip-path: none !important; }
-html.is-shot .reveal-img img { transform: none !important; }
+html.is-shot .reveal-img img { clip-path: none !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 	.loader { display: none; }
 	.ticker__track, .site-footer__big-track { animation: none !important; }
 	.fv__line > span, .js-split .char { opacity: 1 !important; transform: none !important; }
-	.reveal-img { clip-path: none !important; }
+	.reveal-img img { clip-path: none !important; transform: none !important; }
 	.intro__text .w { color: var(--c-ink) !important; }
 }
