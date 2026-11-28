@@ -121,6 +121,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <!-- ============ FIRST VIEW ============ -->
 <section class="fv" id="top">
+	<div class="fv__bg" aria-hidden="true">
+		<div class="fv__dots"></div>
+		<div class="fv__glow fv__glow--1"></div>
+		<div class="fv__glow fv__glow--2"></div>
+		<span class="fv__orbit fv__orbit--1"><i></i></span>
+		<span class="fv__orbit fv__orbit--2"><i></i></span>
+		<div class="fv__stripes"></div>
+	</div>
 	<div class="fv__cards" aria-hidden="true">
 		<div class="fv__parallax js-parallax" data-speed="0.18">
 			<figure class="fv-card fv-card--1"><img class="" src="./wp-content/themes/kuroda-planning-b/assets/img/photo/seminar.webp" alt="" width="1400" height="1050" decoding="async"><figcaption class="fv-card__cap"><span>SEMINAR</span><span>01</span></figcaption></figure>
@@ -162,7 +170,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div></div>
 
 <!-- ============ INTRO ============ -->
-<section class="sec intro" id="about">
+<section class="sec intro bg-drift" id="about">
 	<div class="container intro__inner">
 		<div class="intro__label">	<header class="sec-title sec-title--sm">
 		<p class="sec-title__tag reveal">About us</p>
@@ -294,7 +302,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</section>
 
 <!-- ============ REASON ============ -->
-<section class="sec reason" id="reason">
+<section class="sec reason bg-drift" id="reason">
 	<div class="container reason__inner">
 		<div class="reason__side">
 				<header class="sec-title ">
@@ -340,7 +348,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec faq" id="faq">
+<section class="sec faq bg-drift" id="faq">
 	<div class="container faq__inner">
 		<div>	<header class="sec-title ">
 		<p class="sec-title__tag reveal">FAQ</p>

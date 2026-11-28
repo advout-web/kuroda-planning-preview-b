@@ -30,6 +30,34 @@
 		el.dataset.split = '1';
 	});
 
+	/* ---------- FV の大きな文字を1文字ずつに分ける（ゆらゆら動かすため） ---------- */
+	(function () {
+		var n = 0;
+		function wrap(node) {
+			Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+				if (c.nodeType === 3) {
+					var frag = doc.createDocumentFragment();
+					Array.prototype.forEach.call(c.textContent, function (ch) {
+						var sp = doc.createElement('span');
+						sp.className = 'char';
+						sp.style.setProperty('--i', n++);
+						sp.textContent = ch;
+						frag.appendChild(sp);
+					});
+					node.replaceChild(frag, c);
+				} else if (c.nodeType === 1) {
+					wrap(c);
+				}
+			});
+		}
+		doc.querySelectorAll('.fv__line > span').forEach(wrap);
+	})();
+
+	/* ---------- イラスト：1枚ずつ動きの拍子をずらす ---------- */
+	doc.querySelectorAll('.illust svg').forEach(function (svg, i) {
+		svg.style.setProperty('--illust-delay', (-((i * 1.7) % 6)).toFixed(2) + 's');
+	});
+
 	/* ---------- ローディング（数字が 100 まで進む。2ページ目以降は短く） ---------- */
 	var loader = doc.querySelector('.loader');
 	var started = false;

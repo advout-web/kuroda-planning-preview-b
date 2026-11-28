@@ -186,7 +186,6 @@ button { font: inherit; }
 .js .js-split .char { opacity: 0; transform: translateY(.9em); transition: opacity .6s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i) * 22ms); }
 .js .js-split.is-in .char { opacity: 1; transform: none; }
 .js-split.is-in.is-settled .char { transition-delay: 0s; }
-.js-split.is-in.is-settled:hover .char { animation: charHop .5s var(--ease) both; animation-delay: calc(var(--i) * 18ms); }
 @keyframes charHop { 50% { transform: translateY(-.12em); } }
 
 /* スクロール出現 */
@@ -792,6 +791,55 @@ button { font: inherit; }
 	.svtiles > .svtile { border-radius: 20px !important; min-height: 0; }
 	.svtile__art { width: 46%; }
 	.svtile--cta { min-height: 240px; }
+}
+
+/* ---------- 28. 動き続ける背景・文字（案Aのエッセンス） ---------- */
+/* FV の背景：点の格子が流れ、青い光がゆらぎ、線の円が回り、細い斜線が流れる */
+.fv__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.fv__dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(17, 17, 20, .16) 1.3px, transparent 1.5px); background-size: 30px 30px; animation: dotsDrift 24s linear infinite; mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 80%); }
+@keyframes dotsDrift { to { transform: translate(30px, 30px); } }
+.fv__glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.fv__glow--1 { width: 46vw; height: 46vw; right: -10vw; top: -12vw; background: var(--c-accent-soft); animation: glowA 16s ease-in-out infinite; }
+.fv__glow--2 { width: 30vw; height: 30vw; left: 18vw; bottom: -14vw; background: #F6E3A6; opacity: .35; animation: glowB 20s ease-in-out infinite; }
+@keyframes glowA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-8vw, 6vw) scale(1.15); } }
+@keyframes glowB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(10vw, -5vw) scale(.9); } }
+.fv__orbit { position: absolute; border: 1px solid rgba(43, 80, 232, .22); border-radius: 50%; animation: spin 40s linear infinite; }
+.fv__orbit i { position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--c-accent); }
+.fv__orbit--1 { width: 58vw; aspect-ratio: 1; right: -16vw; top: -10vw; }
+.fv__orbit--2 { width: 30vw; aspect-ratio: 1; right: 22vw; bottom: -8vw; border-style: dashed; animation-duration: 28s; animation-direction: reverse; }
+.fv__orbit--2 i { background: var(--c-warm); }
+.fv__stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: repeating-linear-gradient(-45deg, rgba(17, 17, 20, .045) 0 1px, transparent 1px 22px); background-size: 200% 200%; animation: stripes 30s linear infinite; mask-image: linear-gradient(transparent, #000); -webkit-mask-image: linear-gradient(transparent, #000); }
+@keyframes stripes { to { background-position: 62px 0; } }
+@media (max-width: 900px) { .fv__orbit--1 { width: 110vw; right: -50vw; top: 0; } .fv__orbit--2 { width: 60vw; right: auto; left: -20vw; bottom: 10%; } .fv__glow--1 { width: 90vw; height: 90vw; } }
+
+/* ほかの段：控えめに流れる点の背景 */
+.bg-drift { isolation: isolate; overflow: hidden; }
+.bg-drift::before { content: ""; position: absolute; inset: -60px; z-index: -1; background-image: radial-gradient(rgba(17, 17, 20, .09) 1.2px, transparent 1.4px); background-size: 34px 34px; animation: dotsDrift 30s linear infinite reverse; pointer-events: none; }
+
+/* FV の大きな文字：1文字ずつゆらゆら。「コンサル」には光が流れる */
+.fv__catch .char { display: inline-block; white-space: pre; animation: catchFloat 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s); }
+@keyframes catchFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.06em; } }
+.fv__accent .char { background: linear-gradient(100deg, var(--c-accent) 0 40%, #8FA6FF 50%, var(--c-accent) 60% 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: catchFloat 5.5s ease-in-out infinite, accentShine 4.5s linear infinite; animation-delay: calc(var(--i) * -.22s), calc(var(--i) * .08s); }
+@keyframes accentShine { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+.fv__tagline .mark { animation: markSway 5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes markSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* 各段の見出し：出たあとも、ときどき波が通る */
+.js-split.is-in.is-settled .char { animation: headWave 8s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms + 1s); }
+@keyframes headWave { 0%, 12%, 100% { transform: translateY(0); } 4% { transform: translateY(-.14em) rotate(-3deg); } 8% { transform: translateY(.03em); } }
+
+/* 青いお問い合わせの帯の大きな文字もゆっくり揺れる */
+.cta__big > span:first-child { display: inline-block; animation: ctaFloat 6s ease-in-out infinite; }
+@keyframes ctaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* イラスト：1枚ずつ拍子をずらす（JS で --illust-delay を入れる） */
+.illust svg { animation-delay: var(--illust-delay, 0s); }
+
+html.is-shot .fv__catch .char, html.is-shot .fv__accent .char { animation: none; }
+html.is-shot .fv__accent .char { color: var(--c-accent); background: none; }
+@media (prefers-reduced-motion: reduce) {
+	.fv__dots, .fv__glow, .fv__orbit, .fv__stripes, .bg-drift::before, .fv__catch .char, .cta__big > span:first-child { animation: none !important; }
+	.fv__accent .char { color: var(--c-accent); background: none; }
 }
 
 /* ---------- 23. 撮影時・動きを減らす設定 ---------- */
