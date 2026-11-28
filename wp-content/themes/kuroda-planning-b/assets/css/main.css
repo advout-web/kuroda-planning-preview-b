@@ -255,6 +255,9 @@ button { font: inherit; }
 	.fv__parallax { transform: none !important; }
 	.fv__tagline { position: relative; z-index: 2; justify-self: start; margin-bottom: 10px; padding: 4px 12px 4px 6px; background: var(--c-bg); }
 	.fv__catch { text-shadow: 0 0 14px var(--c-bg), 0 0 4px var(--c-bg); }
+	.fv__accent, .fv__accent .char { text-shadow: none !important; }
+	.fv__catch { font-size: min(10.2vw, 76px); }
+	.fv__line > span { white-space: nowrap; }
 	.fv__foot { grid-template-columns: 1fr; }
 	.fv-card--4 { left: 3%; right: auto; top: 14px; --w: clamp(118px, 30vw, 210px); --r: -7deg; }
 	.fv-card--1 { right: 3%; left: auto; top: 0; --w: clamp(150px, 40vw, 270px); --r: 6deg; }
@@ -819,8 +822,10 @@ button { font: inherit; }
 /* FV の大きな文字：1文字ずつゆらゆら。「コンサル」には光が流れる */
 .fv__catch .char { display: inline-block; white-space: pre; animation: catchFloat 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s); }
 @keyframes catchFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.06em; } }
-.fv__accent .char { background: linear-gradient(100deg, var(--c-accent) 0 40%, #8FA6FF 50%, var(--c-accent) 60% 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: catchFloat 5.5s ease-in-out infinite, accentShine 4.5s linear infinite; animation-delay: calc(var(--i) * -.22s), calc(var(--i) * .08s); }
-@keyframes accentShine { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+/* 「コンサル」の光：背景の切り抜き（background-clip:text）は iPhone の Safari で影が上に重なって薄く見えるため、
+   文字そのものの色を1文字ずつ時間差で明るくして、光が流れて見えるようにする */
+.fv__accent .char { color: var(--c-accent); background: none; text-shadow: none !important; animation: catchFloat 5.5s ease-in-out infinite, accentShine 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s), calc(var(--i) * .12s); }
+@keyframes accentShine { 0%, 60%, 100% { color: var(--c-accent); } 78% { color: #6E8BFF; } }
 .fv__tagline .mark { animation: markSway 5s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes markSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
