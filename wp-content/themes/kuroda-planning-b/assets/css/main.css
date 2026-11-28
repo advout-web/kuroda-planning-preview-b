@@ -220,7 +220,7 @@ button { font: inherit; }
 .is-ready .fv__line > span { transform: none; transition: transform 1.2s var(--ease); }
 .is-ready .fv__line:nth-child(2) > span { transition-delay: .12s; }
 .is-ready .fv__line:nth-child(3) > span { transition-delay: .24s; }
-.fv__accent { color: var(--c-accent); }
+.fv__accent { color: #1636C9; -webkit-text-fill-color: #1636C9; }
 .fv__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; margin-top: clamp(28px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--c-ink); }
 .fv__lead { max-width: 560px; font-size: clamp(14px, 1.3vw, 16px); }
 .fv__index { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; font-weight: 700; }
@@ -824,7 +824,7 @@ button { font: inherit; }
 @keyframes catchFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.06em; } }
 /* 「コンサル」の光：背景の切り抜き（background-clip:text）は iPhone の Safari で影が上に重なって薄く見えるため、
    文字そのものの色を1文字ずつ時間差で明るくして、光が流れて見えるようにする */
-.fv__accent .char { color: var(--c-accent); background: none; text-shadow: none !important; animation: catchFloat 5.5s ease-in-out infinite, accentShine 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s), calc(var(--i) * .12s); }
+.fv__accent .char { color: #1636C9; -webkit-text-fill-color: #1636C9; background: none; text-shadow: none !important; opacity: 1; animation: catchFloat 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s); }
 @keyframes accentShine { 0%, 60%, 100% { color: var(--c-accent); } 78% { color: #6E8BFF; } }
 .fv__tagline .mark { animation: markSway 5s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes markSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
@@ -841,10 +841,10 @@ button { font: inherit; }
 .illust svg { animation-delay: var(--illust-delay, 0s); }
 
 html.is-shot .fv__catch .char, html.is-shot .fv__accent .char { animation: none; }
-html.is-shot .fv__accent .char { color: var(--c-accent); background: none; }
+html.is-shot .fv__accent .char { color: #1636C9; background: none; }
 @media (prefers-reduced-motion: reduce) {
 	.fv__dots, .fv__glow, .fv__orbit, .fv__stripes, .bg-drift::before, .fv__catch .char, .cta__big > span:first-child { animation: none !important; }
-	.fv__accent .char { color: var(--c-accent); background: none; }
+	.fv__accent .char { color: #1636C9; background: none; }
 }
 
 /* ---------- 23. 撮影時・動きを減らす設定 ---------- */
